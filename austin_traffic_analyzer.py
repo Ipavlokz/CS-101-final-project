@@ -19,7 +19,7 @@ dataset = "accidents_dataset.csv"
 # ------- READ DATASET -------------------------------------------------------
 
 def read_dataset(dataset):
-    """Read the CSV file into a matrix with headers and rows."""
+    """TURN the data set into a matrix with headers and rows"""
     matrix = []
 
     with open(dataset, "r", encoding="utf-8-sig", newline="") as file:
@@ -35,9 +35,9 @@ def read_dataset(dataset):
 # ------- FUNCTION 1: ACCIDENTS BY HOUR AND DAY -------------------------------
 
 def counts_hour_wkly(headers, matrix):
-    """Count and display accidents by hour and weekday.
+    """Counts and shows accidents by hour and weekday
 
-    Return lists of hourly and weekday counts.
+    Then return lists of hourly and weekday counts
     """
     date_column = headers.index("crash_timestamp_ct")
 
@@ -67,7 +67,7 @@ def counts_hour_wkly(headers, matrix):
             day = datetime.strptime(date[:10], "%Y-%m-%d").weekday()
             days[day] += 1
 
-    print("\n=== ACCIDENTS BY HOUR ===\n")
+    print("\n---- ACCIDENTS BY HOUR ----\n")
 
     for i in range(24):
         print(f"{i:02d}:00 - {hours[i]} accident(s)")
@@ -81,7 +81,7 @@ def counts_hour_wkly(headers, matrix):
     print(f"\nHour with fewest accidents: {min_hour:02d}:00")
     print(f"Number of accidents: {min(hours)}")
 
-    print("\n=== ACCIDENTS BY DAY OF THE WEEK ===\n")
+    print("\n---- ACCIDENTS BY DAY OF THE WEEK ----\n")
 
     for i in range(7):
         print(f"{day_names[i]} - {days[i]} accident(s)")
@@ -105,7 +105,7 @@ def counts_hour_wkly(headers, matrix):
 def counts_streets(headers, matrix):
     """Count accidents by street and display the top five streets.
 
-    Return a dictionary containing the counts for all reported streets.
+    Return a dictionary with the counts for all reported streets.
     """
     street_column = headers.index("rpt_street_name")
     street_counts = {}
@@ -125,7 +125,7 @@ def counts_streets(headers, matrix):
         reverse=True
     )[:5]
 
-    print("\n=== TOP 5 STREETS WITH THE MOST ACCIDENTS ===\n")
+    print("\n---- TOP 5 STREETS WITH THE MOST ACCIDENTS ----\n")
 
     for street, count in top_5:
         print(f"{street}: {count} accident(s)")
@@ -136,7 +136,7 @@ def counts_streets(headers, matrix):
 # ------- FUNCTION 3: ACCIDENTS BY VEHICLE TYPE -------------------------------
 
 def counts_vehicle_types(headers, matrix):
-    """Count accidents involving each vehicle type.
+    """Count accidents involving each vehicle type
 
     Count each type only once per accident.
     """
@@ -173,7 +173,7 @@ def counts_vehicle_types(headers, matrix):
         reverse=True
     )
 
-    print("\n=== ACCIDENTS INVOLVING EACH VEHICLE TYPE ===\n")
+    print("\n---- ACCIDENTS INVOLVING EACH VEHICLE TYPE ----\n")
 
     for vehicle, count in ordered:
         print(f"{vehicle}: {count} accident(s)")
@@ -187,7 +187,7 @@ def counts_vehicle_types(headers, matrix):
 # ------- FUNCTION 4: SEVERITY BY SPEED LIMIT --------------------------------
 
 def counts_severity_by_speed(headers, matrix):
-    """Group accidents by speed limit and show their severity percentages.
+    """Group accidents by speed limit and show their severity percentages
 
     Return total and severe accident counts for each valid speed limit.
     A severe accident has at least one death or suspected serious injury.
@@ -221,7 +221,7 @@ def counts_severity_by_speed(headers, matrix):
         if deaths > 0 or serious_injuries > 0:
             results[speed]["severe"] += 1
 
-    print("\n=== ACCIDENT SEVERITY BY SPEED LIMIT ===\n")
+    print("\n---- ACCIDENT SEVERITY BY SPEED LIMIT ----\n")
     print("Severe: at least one death or suspected serious injury.\n")
 
     for speed in sorted(results):
@@ -242,9 +242,9 @@ def counts_severity_by_speed(headers, matrix):
 # ------- FUNCTION 5: GENERATE GRAPHS ----------------------------------------
 
 def generate_graphs(headers, matrix):
-    """Display and save two bar charts of accident counts as PNG files.
+    """Display and save two bar charts of accident counts as PNG files
 
-    Generates one chart by hour and another by weekday.
+    Generates one chart by hour and another by weekday :)
     """
     date_column = headers.index("crash_timestamp_ct")
 
@@ -271,7 +271,7 @@ def generate_graphs(headers, matrix):
             days[day] += 1
 
     print("\nClose the first graph to view the second one.")
-    print("Close the second graph to return to the menu.")
+    print("Close the second graph and return to the menu.")
 
     # Each bar represents the number of accidents during one hour.
     plt.figure(figsize=(10, 5))
@@ -302,9 +302,9 @@ def generate_graphs(headers, matrix):
 # ------- FUNCTION 6: EXPORT ANALYSIS ----------------------------------------
 
 def export_analysis(headers, matrix):
-    """Run analyses 1 through 4 and write their results to a text file.
+    """Run analyses 1 through 4 and write their results to a text file
 
-    Replacing accident_report.txt with the current results each time.
+    It replaces accident_report.txt with the new results each time.
     """
     hours, days = counts_hour_wkly(headers, matrix)
     streets = counts_streets(headers, matrix)
@@ -333,22 +333,22 @@ def export_analysis(headers, matrix):
         file.write(f"Dataset: {dataset}\n")
         file.write(f"Total records: {len(matrix)}\n")
 
-        file.write("\n=== ACCIDENTS BY HOUR ===\n")
+        file.write("\n---- ACCIDENTS BY HOUR ----\n")
 
         for i in range(24):
             file.write(f"{i:02d}:00 - {hours[i]} accident(s)\n")
 
-        file.write("\n=== ACCIDENTS BY DAY OF THE WEEK ===\n")
+        file.write("\n---- ACCIDENTS BY DAY OF THE WEEK ----\n")
 
         for i in range(7):
             file.write(f"{day_names[i]} - {days[i]} accident(s)\n")
 
-        file.write("\n=== TOP 5 STREETS WITH THE MOST ACCIDENTS ===\n")
+        file.write("\n---- TOP 5 STREETS WITH THE MOST ACCIDENTS ----\n")
 
         for street, count in top_streets:
             file.write(f"{street}: {count} accident(s)\n")
 
-        file.write("\n=== ACCIDENTS INVOLVING EACH VEHICLE TYPE ===\n")
+        file.write("\n---- ACCIDENTS INVOLVING EACH VEHICLE TYPE ----\n")
 
         for vehicle, count in ordered_vehicles:
             file.write(f"{vehicle}: {count} accident(s)\n")
@@ -356,7 +356,7 @@ def export_analysis(headers, matrix):
         file.write("\nEach type is counted only once per accident.\n")
         file.write("One accident may involve more than one type.\n")
 
-        file.write("\n=== ACCIDENT SEVERITY BY SPEED LIMIT ===\n")
+        file.write("\n----  ACCIDENT SEVERITY BY SPEED LIMIT ----\n")
         file.write(
             "Severe: at least one death or suspected serious injury.\n\n"
         )
@@ -382,7 +382,7 @@ def export_analysis(headers, matrix):
 # ------- MENU --------------------------------------------------------------
 
 def menu():
-    """This are the avaible options for the user to choose from."""
+    """This are the avaible options for the user to choose from"""
     option = int(input("""
     AUSTIN TRAFFIC ACCIDENT ANALYZER
 
@@ -402,10 +402,10 @@ def menu():
 # ------- MAIN PROGRAM ------------------------------------------------------
 
 def main():
-    """Analyze Austin traffic accidents through an interactive menu.
+    """Analyze Austin traffic accidents through an interactive menu
 
-    It continues displaying the menu
-    until the user chooses to exit.
+    The menu is displayed 
+    until the user chooses to exit
     """
     headers, matrix = read_dataset(dataset)
 
@@ -428,11 +428,11 @@ def main():
             case 6:
                 export_analysis(headers, matrix)
             case _:
-                print(f"\n{answer} is not a valid option. Enter a number from 1 to 7.")
+                print(f"\n{answer} is not a valid option :( Enter a number from 1 to 7.")
 
         answer = menu()
 
-    print("\nProgram finished. Goodbye!")
+    print("\nProgram finished. Arigato :3")
 
 
 main()
