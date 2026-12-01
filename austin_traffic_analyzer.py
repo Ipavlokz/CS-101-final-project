@@ -8,6 +8,9 @@ By:
 """
 
 # ------- SETUP --------------------------------------------------------------
+# Note: Requires Matplotlib.
+# - VS Code: Run `pip install matplotlib` in the terminal.
+# - Thonny: Go to Tools > Manage packages and install matplotlib.
 
 import csv
 from datetime import datetime
