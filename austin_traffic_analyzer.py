@@ -19,7 +19,7 @@ dataset = "accidents_dataset.csv"
 # ------- READ DATASET -------------------------------------------------------
 
 def read_dataset(dataset):
-    """Read the CSV file and return its headers and rows as a matrix."""
+    """Read the CSV file into a matrix with headers and rows."""
     matrix = []
 
     with open(dataset, "r", encoding="utf-8-sig", newline="") as file:
@@ -34,10 +34,10 @@ def read_dataset(dataset):
 
 # ------- FUNCTION 1: ACCIDENTS BY HOUR AND DAY -------------------------------
 
-def function_1(headers, matrix):
+def counts_hour_wkly(headers, matrix):
     """Count and display accidents by hour and weekday.
 
-    Return the lists of hourly and weekday counts.
+    Return lists of hourly and weekday counts.
     """
     date_column = headers.index("crash_timestamp_ct")
 
@@ -102,7 +102,7 @@ def function_1(headers, matrix):
 
 # ------- FUNCTION 2: STREETS WITH THE MOST ACCIDENTS -------------------------
 
-def function_2(headers, matrix):
+def counts_streets(headers, matrix):
     """Count accidents by street and display the top five streets.
 
     Return a dictionary containing the counts for all reported streets.
@@ -135,10 +135,10 @@ def function_2(headers, matrix):
 
 # ------- FUNCTION 3: ACCIDENTS BY VEHICLE TYPE -------------------------------
 
-def function_3(headers, matrix):
+def counts_vehicle_types(headers, matrix):
     """Count accidents involving each vehicle type.
 
-    Count each type only once per accident and return its count dictionary.
+    Count each type only once per accident.
     """
     vehicle_column = headers.index("units_involved")
     vehicle_counts = {}
@@ -186,8 +186,8 @@ def function_3(headers, matrix):
 
 # ------- FUNCTION 4: SEVERITY BY SPEED LIMIT --------------------------------
 
-def function_4(headers, matrix):
-    """Group accidents by speed limit and display their severity percentages.
+def counts_severity_by_speed(headers, matrix):
+    """Group accidents by speed limit and show their severity percentages.
 
     Return total and severe accident counts for each valid speed limit.
     A severe accident has at least one death or suspected serious injury.
@@ -241,10 +241,10 @@ def function_4(headers, matrix):
 
 # ------- FUNCTION 5: GENERATE GRAPHS ----------------------------------------
 
-def function_5(headers, matrix):
-    """Use matplotlib to display and save two bar charts.
+def generate_graphs(headers, matrix):
+    """Display and save two bar charts of accident counts as PNG files.
 
-    Show accident counts by hour and weekday, saving each chart as a PNG.
+    Generates one chart by hour and another by weekday.
     """
     date_column = headers.index("crash_timestamp_ct")
 
@@ -301,15 +301,15 @@ def function_5(headers, matrix):
 
 # ------- FUNCTION 6: EXPORT ANALYSIS ----------------------------------------
 
-def function_6(headers, matrix):
+def export_analysis(headers, matrix):
     """Run analyses 1 through 4 and write their results to a text file.
 
-    Replace accident_report.txt with the current results each time.
+    Replacing accident_report.txt with the current results each time.
     """
-    hours, days = function_1(headers, matrix)
-    streets = function_2(headers, matrix)
-    vehicles = function_3(headers, matrix)
-    speeds = function_4(headers, matrix)
+    hours, days = counts_hour_wkly(headers, matrix)
+    streets = counts_streets(headers, matrix)
+    vehicles = counts_vehicle_types(headers, matrix)
+    speeds = counts_severity_by_speed(headers, matrix)
 
     day_names = [
         "Monday", "Tuesday", "Wednesday", "Thursday",
@@ -382,7 +382,7 @@ def function_6(headers, matrix):
 # ------- MENU --------------------------------------------------------------
 
 def menu():
-    """Display the available options and return the entered integer."""
+    """This are the avaible options for the user to choose from."""
     option = int(input("""
     AUSTIN TRAFFIC ACCIDENT ANALYZER
 
@@ -402,7 +402,11 @@ def menu():
 # ------- MAIN PROGRAM ------------------------------------------------------
 
 def main():
-    """Load the dataset and run the menu until the user selects Exit."""
+    """Analyze Austin traffic accidents through an interactive menu.
+
+    It continues displaying the menu
+    until the user chooses to exit.
+    """
     headers, matrix = read_dataset(dataset)
 
     print(f"\nDataset loaded: {len(matrix)} records.")
@@ -412,17 +416,17 @@ def main():
     while answer != 7:
         match answer:
             case 1:
-                function_1(headers, matrix)
+                counts_hour_wkly(headers, matrix)
             case 2:
-                function_2(headers, matrix)
+                counts_streets(headers, matrix)
             case 3:
-                function_3(headers, matrix)
+                counts_vehicle_types(headers, matrix)
             case 4:
-                function_4(headers, matrix)
+                counts_severity_by_speed(headers, matrix)
             case 5:
-                function_5(headers, matrix)
+                generate_graphs(headers, matrix)
             case 6:
-                function_6(headers, matrix)
+                export_analysis(headers, matrix)
             case _:
                 print(f"\n{answer} is not a valid option. Enter a number from 1 to 7.")
 
